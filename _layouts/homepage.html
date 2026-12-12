@@ -62,6 +62,7 @@
         <a href="{{ home }}#publications">{{ ui.selected }}</a>
         <a href="{{ home }}#experience">{{ ui.education }}</a>
         <a href="{{ home }}#awards">{{ ui.awards }}</a>
+        {% if site.data.activity_github or site.data.activity_codex %}<a href="{{ home }}#activity">{{ ui.activity }}</a>{% endif %}
         <a class="archive-link" href="{{ ui.archive | relative_url }}"{% if page.archive %} aria-current="page"{% endif %}>{{ ui.publications }} {% include icon.html name="arrow" %}</a>
       </nav>
       <a id="language-toggle" class="icon-button" lang="{{ other.lang }}" hreflang="{{ other.lang }}" href="{{ other[route] | relative_url }}"
@@ -101,5 +102,6 @@
   <script src="{{ '/assets/js/site-enhancements.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/feedback-form.js' | relative_url }}"></script>
   {% if page.archive %}<script src="{{ '/assets/js/pub-filter.js' | relative_url }}"></script>{% endif %}
+  {% unless page.archive %}<script src="{{ '/assets/js/activity.js' | relative_url }}"></script>{% endunless %}
 </body>
 </html>

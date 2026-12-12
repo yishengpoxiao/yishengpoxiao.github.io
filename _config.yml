@@ -56,6 +56,7 @@ remote_theme: KuangzhiGe/minimal-photon
 
 # The following files will be removed from the generated website.
 exclude:
+  - scripts
   - Gemfile
   - Gemfile.lock
   - README.md

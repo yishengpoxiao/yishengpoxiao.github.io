@@ -1,0 +1,44 @@
+{% assign gh = site.data.activity_github %}
+{% assign codex = site.data.activity_codex %}
+{% assign github_profile = site.social | where: 'icon', 'github' | first %}
+<section id="activity" aria-labelledby="activity-heading">
+  <h2 id="activity-heading">{{ ui.activity_title }}</h2>
+  <div class="activity-grid">
+    {% if gh %}
+    <article id="github-activity" class="activity-card glass">
+      <div class="activity-header">
+        <h3><a href="{{ github_profile.url }}" target="_blank" rel="noopener noreferrer">{% include icon.html name="github" %}GitHub{% include icon.html name="external" %}</a></h3>
+        <span><strong>{{ gh.total }}</strong> {{ ui.contributions }}</span>
+      </div>
+      <div class="calendar-window" role="group" aria-label="{{ ui.calendar }}" hidden>
+        <div class="calendar">
+          <div class="months" aria-hidden="true"></div>
+          <div class="weekdays" aria-hidden="true"></div>
+          <div class="days"></div>
+        </div>
+      </div>
+      <div class="activity-caption">
+        <span class="activity-default">{{ gh.start }} – {{ gh.end }}</span>
+        <span class="activity-readout"></span>
+        <span class="activity-key" aria-hidden="true">{{ ui.less }}{% for level in (0..4) %}<i data-level="{{ level }}"></i>{% endfor %}{{ ui.more }}</span>
+      </div>
+      <script type="application/json" data-unit="{{ ui.contributions }}" data-days="{{ ui.active_days }}">{{ gh | jsonify }}</script>
+    </article>
+    {% endif %}
+    {% if codex %}
+    <article id="codex-activity" class="activity-card glass">
+      <div class="activity-header">
+        <h3>{% include icon.html name="terminal" %}Codex</h3>
+        <span><strong>{{ codex.total }}</strong> tokens</span>
+      </div>
+      <div class="token-bars" role="group" aria-label="{{ ui.monthly }}" hidden></div>
+      <div class="activity-caption">
+        <span class="activity-default">{{ ui.account_usage }} · <span class="activity-as-of">{{ ui.as_of }} </span><time datetime="{{ codex.asOf }}">{{ codex.asOf }}</time></span>
+        <span class="activity-readout"></span>
+        <button class="activity-scale" type="button" title="{{ ui.toggle_scale }}" data-linear="{{ ui.linear }}" data-sqrt="{{ ui.sqrt }}" hidden></button>
+      </div>
+      <script type="application/json" data-empty="{{ ui.no_records }}">{{ codex | jsonify }}</script>
+    </article>
+    {% endif %}
+  </div>
+</section>

@@ -41,3 +41,4 @@
 {% include section.html id="publications" heading=ui.selected %}
 {% include section.html id="experience" heading=ui.education %}
 {% include section.html id="awards" heading=ui.awards %}
+{% if site.data.activity_github or site.data.activity_codex %}{% include activity.html %}{% endif %}

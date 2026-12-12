@@ -13,6 +13,20 @@ en:
   selected: Selected Publications
   education: Education
   awards: Awards
+  activity: Activity
+  activity_title: Coding Activity
+  contributions: contributions
+  calendar: GitHub contributions by day
+  monthly: Monthly Codex token usage
+  account_usage: Account usage
+  less: Less
+  more: More
+  no_records: No record
+  linear: Linear
+  sqrt: √ scale
+  toggle_scale: Switch between square root and linear scales
+  active_days: active days
+  as_of: As of
   publications: All Publications
   expand: Show all
   collapse: Collapse
@@ -83,6 +97,20 @@ zh:
   selected: 代表论文
   education: 教育经历
   awards: 获奖荣誉
+  activity: 开发活动
+  activity_title: 开发活动
+  contributions: 次贡献
+  calendar: GitHub 每日贡献
+  monthly: Codex 每月 Token 用量
+  account_usage: 账号用量
+  less: 少
+  more: 多
+  no_records: 暂无记录
+  linear: 线性刻度
+  sqrt: 平方根刻度
+  toggle_scale: 切换平方根与线性刻度
+  active_days: 个活跃日
+  as_of: 截至
   publications: 全部论文
   expand: 展开全部
   collapse: 收起

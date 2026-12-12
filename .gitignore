@@ -3,3 +3,7 @@ _site
 .jekyll-cache
 .jekyll-metadata
 vendor
+# Generated at build time from the public profile and the data-only branch.
+_data/activity_github.json
+_data/activity_codex.json
+_data/activity_*.json.tmp
