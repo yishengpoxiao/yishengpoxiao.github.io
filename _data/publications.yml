@@ -1,3 +1,5 @@
+# Legacy output of scripts/update_pubs.py. The site now reads all_publications.yml
+# for both the homepage and the archive. Set selected there to feature a paper.
 main:
   - title: "A Diffusion MRI Tractography Atlas for Concurrent White Matter Mapping Across Eastern and Western Populations"
     authors: "<strong>Yijie Li*</strong>, Wei Zhang*, Ye Wu, ..., Fan Zhang✉"

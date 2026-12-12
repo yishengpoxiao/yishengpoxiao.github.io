@@ -3,7 +3,7 @@ title: Yijie Li
 chinese_name: 李轶杰
 position: Ph.D. Student
 affiliation: University of Electronic Science and Technology of China
-affiliation_link: http://www.uestc.edu.cn
+affiliation_link: https://en.uestc.edu.cn/
 email: yijie_li@std.uestc.edu.cn
 
 domain: yishengpoxiao.github.io # if you want to force HTTPS, specify the domain without the http at the start, e.g. example.com
@@ -21,49 +21,24 @@ canonical: https://yishengpoxiao.github.io/
 # Analytics
 google_analytics: G-X4TZ44T44J
 
-# Links
-# If you don't need one of them, you may delete the corresponding line.
+# Profile links
 social:
-  - {
-      platform: "GitHub",
-      url: "https://github.com/yishengpoxiao",
-      icon: "fab fa-github",
-      font_size: "1.2rem",
-    }
-  - {
-      platform: "Google Scholar",
-      url: "https://scholar.google.com/citations?user=5beXu1kAAAAJ",
-      icon: "ai ai-google-scholar",
-      font_size: "1.3rem",
-    }
-  - {
-      platform: "ORCID",
-      url: "https://orcid.org/0009-0002-4563-4173",
-      icon: "ai ai-orcid",
-      font_size: "1.3rem",
-    }
-  # - {
-  #     platform: "LinkedIn",
-  #     url: "https://www.linkedin.com/in/yourusername/",
-  #     icon: "fab fa-linkedin",
-  #     font_size: "1.2rem",
-  #   }
-  - {
-      platform: "Email",
-      url: "mailto:yijie_li@std.uestc.edu.cn",
-      icon: "fas fa-envelope",
-      font_size: "1.2rem",
-    }
-  - { 
-      platform: 'CV',
-      url: 'assets/files/yijie_li_cv.pdf',
-      icon: 'ai ai-cv',
-      font_size: '1.3rem'
-    }
- 
+  - platform: Google Scholar
+    url: https://scholar.google.com/citations?user=5beXu1kAAAAJ
+    icon: scholar
+  - platform: GitHub
+    url: https://github.com/yishengpoxiao
+    icon: github
+  - platform: ORCID
+    url: https://orcid.org/0009-0002-4563-4173
+    icon: orcid
+  - platform: CV
+    url: /assets/files/yijie_li_CV.pdf
+    icon: file
+
 # Images (e.g., your profile picture and your website's favicon)
 # "favicon" and "favicon_dark" are used for the light and dark modes, respectively.
-avatar: ./assets/img/portrait.png # Replace with your profile picture
+avatar: ./assets/img/portrait.png
 favicon: ./assets/img/uestc.png
 favicon_dark: ./assets/img/uestc.png
 
@@ -74,14 +49,6 @@ enable_footnote: true
 # Auto Dark Mode
 # You may use the option to disable the automatic dark theme
 auto_dark_mode: true
-
-# Font
-# You can use this option to choose between Serif or Sans Serif fonts.
-font: "Sans Serif" # or "Sans Serif"
-
-# Google Analytics ID
-# Please remove this if you don't use Google Analytics
-# google_analytics: UA-111540567-4
 
 # Use this project as a remote theme for GitHub Pages
 # See the guide here: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll

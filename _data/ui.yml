@@ -1,0 +1,140 @@
+en:
+  lang: en
+  home: /
+  archive: /all-publications.html
+  other: zh
+  language: English
+  button: EN
+  skip: Skip to content
+  navigation: Main navigation
+  menu: Toggle navigation
+  about: About
+  news: News
+  selected: Selected Publications
+  education: Education
+  awards: Awards
+  publications: All Publications
+  expand: Show all
+  collapse: Collapse
+  scroll: "Scroll through "
+  copy: Copy email address
+  brain: Illustration of white matter pathways in the brain
+  interests: Publications by research topic
+  scholar: Google Scholar
+  cv: CV
+  back: Back to top
+  feedback: Send feedback
+  close: Close
+  name: Name (optional)
+  subject: Subject
+  message: Message
+  full_size: Full size
+  close_figure: Close figure
+  figure: Figure
+  enlarge: Enlarge figure for
+  source: View paper
+  paper: Paper
+  code: Code
+  dataset: Dataset
+  equal: Equal contribution
+  corresponding: Corresponding author
+  filters: Filter publications
+  topic: Research topic
+  topics: All topics
+  search: Search publications
+  placeholder: Title, author or venue…
+  year: Publication year
+  years: All years
+  type: Publication type
+  types: All types
+  journal: Journal
+  conference: Conference
+  role: Authorship
+  roles: All author roles
+  lead: First / co-first author
+  coauthor: Co-author
+  clear: Clear filters
+  messages:
+    theme: "Theme: {mode}. Switch to {next}"
+    auto: Auto
+    light: Light
+    dark: Dark
+    copied: Copied
+    selected: Selected
+    total: "{total} publications"
+    matches: "{count} of {total} publications"
+    empty: No matches. Try a different topic or clear the filters.
+    sending: Sending…
+    sent: Sent
+    success: Thanks! Your feedback has been sent.
+    error: Sending failed. Please try again later.
+zh:
+  lang: zh-Hans
+  home: /zh/
+  archive: /zh/all-publications.html
+  other: en
+  language: 中文
+  button: 中文
+  skip: 跳至正文
+  navigation: 主导航
+  menu: 展开或收起导航
+  about: 个人简介
+  news: 最新动态
+  selected: 代表论文
+  education: 教育经历
+  awards: 获奖荣誉
+  publications: 全部论文
+  expand: 展开全部
+  collapse: 收起
+  scroll: 滚动浏览
+  copy: 复制邮箱地址
+  brain: 脑白质纤维束示意图
+  interests: 按研究方向浏览论文
+  scholar: 谷歌学术
+  cv: 简历
+  back: 回到顶部
+  feedback: 发送反馈
+  close: 关闭
+  name: 姓名（选填）
+  subject: 主题
+  message: 反馈内容
+  full_size: 查看大图
+  close_figure: 关闭图片
+  figure: 论文配图
+  enlarge: 放大论文配图
+  source: 查看论文
+  paper: 论文
+  code: 代码
+  dataset: 数据集
+  equal: 同等贡献
+  corresponding: 通讯作者
+  filters: 筛选论文
+  topic: 研究方向
+  topics: 全部方向
+  search: 搜索论文
+  placeholder: 标题、作者、期刊或会议…
+  year: 发表年份
+  years: 全部年份
+  type: 论文类型
+  types: 全部类型
+  journal: 期刊论文
+  conference: 会议论文
+  role: 作者身份
+  roles: 全部作者身份
+  lead: 第一作者或共同第一作者
+  coauthor: 其他合著论文
+  clear: 清除筛选
+  messages:
+    theme: "当前为{mode}模式，点击切换到{next}模式"
+    auto: 自动
+    light: 浅色
+    dark: 深色
+    copied: 已复制
+    selected: 已选中
+    total: "共 {total} 篇论文"
+    matches: "已筛选出 {count} 篇，共 {total} 篇"
+    empty: 没有匹配的论文，请尝试其他关键词或清除筛选。
+    sending: 正在发送…
+    sent: 已发送
+    success: 感谢反馈，消息已发送。
+    error: 发送失败，请稍后重试。

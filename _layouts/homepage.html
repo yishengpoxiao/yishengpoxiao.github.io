@@ -1,252 +1,105 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: en-US }}">
-
+{% assign ui = site.data.ui[page.lang] %}
+{% assign other = site.data.ui[ui.other] %}
+{% assign route = 'home' %}
+{% if page.archive %}{% assign route = 'archive' %}{% endif %}
+{% if page.lang == 'zh' %}
+  {% assign owner = site.chinese_name %}
+  {% assign institution = site.data.experience.institution_zh %}
+{% else %}
+  {% assign owner = site.title %}
+  {% assign institution = site.affiliation %}
+{% endif %}
+<!doctype html>
+<html lang="{{ ui.lang }}">
 <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
-
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
-    {% if site.keywords %}
-    <meta name="keywords" content="{{ site.keywords }}">
-    {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}" />
-    {% endif %}
-    <script>
-        (function () {
-            var storageKey = 'site-theme-mode';
-            window.siteAutoDarkMode = {{ site.auto_dark_mode | jsonify }};
-            var defaultMode = window.siteAutoDarkMode ? 'auto' : 'light';
-            var mode = defaultMode;
-
-            try {
-                var storedMode = window.localStorage.getItem(storageKey);
-                if (storedMode === 'auto' || storedMode === 'light' || storedMode === 'dark') {
-                    mode = storedMode;
-                }
-            } catch (error) {
-                mode = defaultMode;
-            }
-
-            var hour = new Date().getHours();
-            var effectiveTheme = mode === 'auto'
-                ? (hour >= 7 && hour < 19 ? 'light' : 'dark')
-                : mode;
-
-            document.documentElement.setAttribute('data-theme-mode', mode);
-            document.documentElement.setAttribute('data-theme', effectiveTheme);
-        })();
-    </script>
-
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css
-        integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-
-    {% if site.font == "Sans Serif" %}
-    <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/font.css">
-    {% endif %}
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
-    </head>
-
-    <body>
-    {% assign show_intro = true %}
-    {% if page.show_intro == false %}
-    {% assign show_intro = false %}
-    {% endif %}
-    {% assign is_all_publications_page = false %}
-    {% if page.url == '/all-publications.html' %}
-    {% assign is_all_publications_page = true %}
-    {% endif %}
-
-    {% if show_intro %}
-    <!-- Intro Page -->
-    <div id="intro-page" role="button" tabindex="0" aria-label="Enter the site">
-        <!-- Fixed Text -->
-        <p class="intro-title">{{ site.title }}</p>
-        {% if site.chinese_name %}
-        <p class="intro-chinese-name">{{ site.chinese_name }}</p>
-        {% endif %}
-
-        <div class="intro-typewriter">
-            <span id="typewriter"></span><span class="cursor">|</span>
-        </div>
-
-        <!-- Hint Text -->
-        <p class="intro-hint">Click anywhere or press Enter to continue.</p>
-    </div>
-    {% endif %}
-
-    <!-- Main Content -->
-    <div id="main-content"{% unless show_intro %} style="display: block; opacity: 1;"{% endunless %}>
-        <div class="wrapper page-shell">
-        <header class="site-sidebar">
-        <div class="sidebar-card sidebar-profile">
-        {% if site.avatar %}
-        <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
-        {% endif %}
-
-        <h1>{{ site.title }}</h1>
-        {% if site.chinese_name %}
-        <p class="sidebar-chinese-name">{{ site.chinese_name }}</p>
-        {% endif %}
-
-        <div class="sidebar-meta">
-        {% if site.position %}
-        <position>{{ site.position }}</position>
-        {% endif %}
-        {% if site.affiliation %}
-        <a href="{{ site.affiliation_link }}" rel="noopener">
-            <autocolor>{{ site.affiliation }}</autocolor>
-        </a>
-        {% endif %}
-        {% if site.email %}
-        <div class="sidebar-email">
-            <a class="sidebar-email-link" href="mailto:{{ site.email }}" title="Send an email">
-                <email>{{ site.email }}</email>
-            </a>
-            <button id="copy-email" class="copy-email-btn" type="button" data-email="{{ site.email }}"
-                aria-label="Copy email address" title="Copy email address">
-                <i class="fa-regular fa-copy" aria-hidden="true"></i>
-            </button>
-        </div>
-        {% endif %}
-        </div>
-
-        <div class="social-icons">
-            {% for social in site.social %}
-            <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" title="{{ social.platform }}">
-                <i class="{{ social.icon }}" style="font-size: {{ social.font_size | default: '1.2rem' }};"></i>
-            </a>
-            {% endfor %}
-        </div>
-        </div>
-
-        <nav class="sidebar-card sidebar-nav" aria-label="Primary">
-        <div id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-        </div>
-
-        <ul id="site-nav">
-            {% if is_all_publications_page %}
-            <li><a href="{{ '/#about-me' | relative_url }}"><i class="fa-solid fa-circle-user" aria-hidden="true"></i><span>About Me</span></a></li>
-            <li><a href="{{ '/#experience' | relative_url }}"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Experience</span></a></li>
-            <li><a href="{{ '/#news' | relative_url }}"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>News</span></a></li>
-            <li><a href="{{ '/#publications' | relative_url }}"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Selected Publications</span></a></li>
-            <li><a href="{{ '/#awards' | relative_url }}"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span>Awards</span></a></li>
-            <li><a href="#all-publications"><i class="fa-solid fa-book" aria-hidden="true"></i><span>All Publications</span></a></li>
-            {% else %}
-            <li><a href="#about-me"><i class="fa-solid fa-circle-user" aria-hidden="true"></i><span>About Me</span></a></li>
-            <li><a href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Experience</span></a></li>
-            <li><a href="#news"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>News</span></a></li>
-            <li><a href="#publications"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Selected Publications</span></a></li>
-            <li><a href="#awards"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span>Awards</span></a></li>
-            <li><a href="{{ '/all-publications.html' | relative_url }}"><i class="fa-solid fa-book" aria-hidden="true"></i><span>All Publications</span></a></li>
-            {% endif %}
-        </ul>
-        </nav>
-
-        <div class="sidebar-card sidebar-utility">
-            <div class="theme-toggle-wrap">
-                <button id="theme-toggle" class="theme-toggle" type="button" aria-live="polite">
-                    <span class="theme-toggle-icon" aria-hidden="true">
-                        <i class="fa-solid fa-circle-half-stroke"></i>
-                    </span>
-                    <span class="theme-toggle-label">Auto</span>
-                </button>
-            </div>
-        </div>
-
-        </header>
-
-
-        <section class="site-main">
-        {{ content }}
-        <br>
-        {% if site.enable_footnote %}
-        <p><small>Powered by Jekyll and <a href="https://github.com/KuangzhiGe/minimal-photon" target="_blank"
-            rel="noopener">Minimal Photon</a> theme.</small></p>
-        {% endif %}
-        </section>
-        <footer></footer>
-    </div>
-</div>
-
-    <script src="./assets/js/scale.fix.js"></script>
-    <script src="./assets/js/favicon-switcher.js"></script>
-    <script src="./assets/js/theme-toggle.js"></script>
-    {% if show_intro %}
-    <script src="./assets/js/intro-animation.js"></script>
-    {% endif %}
-    {% if site.google_analytics %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ owner }} | {{ institution }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="keywords" content="{{ site.keywords | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ site.data.ui.en[route] | absolute_url }}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{ site.data.ui.zh[route] | absolute_url }}">
+  <link rel="icon" href="{{ site.favicon | relative_url }}" type="image/png">
+  <script>
+    const messages = {{ ui.messages | jsonify }};
+    const root = document.documentElement;
+    root.classList.add('js');
+    root.dataset.mode = {{ site.auto_dark_mode | jsonify }} ? 'auto' : 'light';
+    try {
+      {% if page.lang == 'en' %}
+      if (localStorage.getItem('site-language') === 'zh') {
+        location.replace({{ other[route] | relative_url | jsonify }} + location.search + location.hash);
+      }
+      {% endif %}
+      const saved = localStorage.getItem('site-theme-mode');
+      if (['auto', 'light', 'dark'].includes(saved)) root.dataset.mode = saved;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if site.google_analytics and jekyll.environment == 'production' %}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '{{ site.google_analytics }}');
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ site.google_analytics }}');
     </script>
-    {% endif %}
-    {% if site.email %}
-    <button id="feedback-button" class="floating-action-button" type="button"
-        aria-label="Open feedback form" title="Open feedback form"></button>
-    <div id="feedback-modal" class="feedback-modal" aria-hidden="true">
-        <div class="feedback-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title"
-            aria-describedby="feedback-modal-description">
-            <button type="button" class="feedback-modal__close" data-feedback-close aria-label="Close feedback form">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-            </button>
-            <h2 id="feedback-modal-title">Send Feedback</h2>
-            <p id="feedback-modal-description">Share a suggestion, bug report, or a quick note directly from the site.</p>
-            <form id="feedback-form" class="feedback-form"
-                data-endpoint="https://formsubmit.co/ajax/{{ site.email | uri_escape }}">
-                <input type="hidden" name="_url" value="{{ site.url }}">
-                <input type="text" name="_honey" class="feedback-form__honeypot" tabindex="-1" autocomplete="off">
-
-                <div class="feedback-form__field">
-                    <label for="feedback-name">Name</label>
-                    <input id="feedback-name" name="name" type="text" maxlength="120" placeholder="Your name">
-                </div>
-
-                <div class="feedback-form__field">
-                    <label for="feedback-subject">Subject</label>
-                    <input id="feedback-subject" name="_subject" type="text" maxlength="160"
-                        placeholder="What is this feedback about?" required>
-                </div>
-
-                <div class="feedback-form__field">
-                    <label for="feedback-message">Feedback</label>
-                    <textarea id="feedback-message" name="message" rows="6" maxlength="4000"
-                        placeholder="Tell me what you found, what can be improved, or what went wrong."
-                        required></textarea>
-                </div>
-
-                <div class="feedback-form__actions">
-                    <p id="feedback-status" class="feedback-form__status" role="status" aria-live="polite"></p>
-                    <button type="submit" class="feedback-form__submit">Send Feedback</button>
-                </div>
-            </form>
-        </div>
+  {% endif %}
+</head>
+<body>
+  {% include icons.html %}
+  <a class="skip" href="#main">{{ ui.skip }}</a>
+  {% if page.archive %}{% assign home = ui.home | relative_url %}{% endif %}
+  <header>
+    <div class="wrap bar glass">
+      <a class="brand" href="{{ ui.home | relative_url }}">
+        <img alt="" src="{{ site.avatar | relative_url }}" width="42" height="42">{{ owner }}
+      </a>
+      <nav id="site-nav" aria-label="{{ ui.navigation }}">
+        <a href="{{ home }}#about-me">{{ ui.about }}</a>
+        <a href="{{ home }}#news">{{ ui.news }}</a>
+        <a href="{{ home }}#publications">{{ ui.selected }}</a>
+        <a href="{{ home }}#experience">{{ ui.education }}</a>
+        <a href="{{ home }}#awards">{{ ui.awards }}</a>
+        <a class="archive-link" href="{{ ui.archive | relative_url }}"{% if page.archive %} aria-current="page"{% endif %}>{{ ui.publications }} {% include icon.html name="arrow" %}</a>
+      </nav>
+      <a id="language-toggle" class="icon-button" lang="{{ other.lang }}" hreflang="{{ other.lang }}" href="{{ other[route] | relative_url }}"
+         data-language="{{ ui.other }}" aria-label="{{ other.language }}" title="{{ other.language }}">{{ other.button }}</a>
+      <button id="theme-toggle" aria-label="{{ ui.messages.auto }}" class="icon-button">{% include icon.html name="auto" %}</button>
+      <button id="mobile-menu-btn" aria-label="{{ ui.menu }}" class="icon-button" aria-expanded="false" aria-controls="site-nav">{% include icon.html name="menu" %}</button>
     </div>
-    {% endif %}
-    <a id="back-to-top" class="floating-action-button" href="#" aria-label="Back to top" title="Back to top"></a>
-    <script src="./assets/js/back-to-top.js"></script>
-    <script src="./assets/js/feedback-form.js"></script>
-    <script src="./assets/js/pub-filter.js"></script>
-    <script src="./assets/js/research-interest-slider.js"></script>
-    <script src="./assets/js/site-enhancements.js"></script>
-
+  </header>
+  <main id="main" class="wrap">{{ content }}</main>
+  <footer class="wrap">
+    <span>© {{ site.time | date: '%Y' }} {{ owner }}</span>
+    {% if site.enable_footnote %}<span>{% if page.lang == 'zh' %}基于 Jekyll 与{% else %}Built with Jekyll &amp;{% endif %} <a href="https://github.com/KuangzhiGe/minimal-photon" rel="noopener">Minimal Photon</a>{% if page.lang == 'zh' %} 构建{% endif %}</span>{% endif %}
+    <button id="feedback-button">{{ ui.feedback }}</button>
+    <a href="#main" class="to-top">{{ ui.back }} ↑</a>
+  </footer>
+  <dialog id="figure-viewer" aria-labelledby="figure-title">
+    <div class="viewer-toolbar">
+      <a class="source-link" rel="noopener" target="_blank"></a>
+      <a class="original-link" rel="noopener" target="_blank">{{ ui.full_size }} {% include icon.html name="external" %}</a>
+      <button type="button" class="icon-button" aria-label="{{ ui.close_figure }}" autofocus>{% include icon.html name="close" %}</button>
+    </div>
+    <img alt="">
+    <h2 id="figure-title" lang="en"></h2>
+  </dialog>
+  <dialog id="feedback-modal" aria-labelledby="feedback-title">
+    <button type="button" class="icon-button" data-feedback-close aria-label="{{ ui.close }}">{% include icon.html name="close" %}</button>
+    <h2 id="feedback-title">{{ ui.feedback }}</h2>
+    <form id="feedback-form" data-endpoint="https://formsubmit.co/ajax/{{ site.email | uri_escape }}">
+      <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+      <label>{{ ui.name }}<input id="feedback-name" name="name" maxlength="120"></label>
+      <label>{{ ui.subject }}<input name="_subject" maxlength="160" required></label>
+      <label>{{ ui.message }}<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+      <p id="feedback-status" role="status"></p>
+      <button type="submit" class="feedback-form__submit">{{ ui.feedback }}</button>
+    </form>
+  </dialog>
+  <script src="{{ '/assets/js/site-enhancements.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/feedback-form.js' | relative_url }}"></script>
+  {% if page.archive %}<script src="{{ '/assets/js/pub-filter.js' | relative_url }}"></script>{% endif %}
 </body>
-
 </html>

@@ -1,20 +1,44 @@
 main:
-  - title: "Trainee (Educational) Stipend"
-    issuer: "International Society for Magnetic Resonance in Medicine"
-    date: "2024, 2025"
-
-  - title: "Grand Prize"
-    issuer: "19th Challenge Cup (Jiebang Guashuai Track)"
-    date: "Nov 2024"
+  - title: "Grand Prize · Jiebang Guashuai"
+    issuer: "2026 China Youth Science and Technology Innovation Competition · NeuroFlow Agent"
+    url: "https://news.uestc.edu.cn/info/1003/46377.htm"
+    date: "2026"
+    title_zh: “揭榜挂帅”擂台赛特等奖
+    issuer_zh: 2026年度中国青年科技创新“揭榜挂帅”擂台赛 · NeuroFlow Agent
+    date_zh: 2026 年
 
   - title: "Academic Scholarship"
     issuer: "University of Electronic Science and Technology of China"
-    date: "2023-2025"
+    date: "2023–2026"
+    title_zh: 学业奖学金
+    issuer_zh: 电子科技大学
+    date_zh: 2023–2026 年
+
+  - title: "Trainee (Educational) Stipend"
+    issuer: "International Society for Magnetic Resonance in Medicine"
+    date: "2024, 2025"
+    title_zh: ISMRM 学员教育资助
+    issuer_zh: 国际医学磁共振学会
+    date_zh: 2024、2025 年
 
   - title: "Graduate Academic Rising Star Award"
     issuer: "University of Electronic Science and Technology of China"
     date: "Apr 2025"
+    title_zh: 研究生学术新星奖
+    issuer_zh: 电子科技大学
+    date_zh: 2025 年 4 月
+
+  - title: "Grand Prize · 19th Challenge Cup"
+    issuer: "“Jiebang Guashuai” Special Competition"
+    url: "https://www.sice.uestc.edu.cn/info/1136/14867.htm"
+    date: "Nov 2024"
+    title_zh: “揭榜挂帅”专项赛特等奖
+    issuer_zh: 第十九届“挑战杯”全国大学生课外学术科技作品竞赛
+    date_zh: 2024 年 11 月
 
   - title: "Outstanding Graduate Student"
     issuer: "University of Electronic Science and Technology of China"
     date: "Oct 2024"
+    title_zh: 优秀研究生
+    issuer_zh: 电子科技大学
+    date_zh: 2024 年 10 月

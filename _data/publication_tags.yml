@@ -1,12 +1,17 @@
-preferred_topics:
-  - Diffusion MRI
-  - Tractography
-  - Structural Connectivity
-  - Computational Neuroimaging
-  - Deep Learning
-  - Population and Clinical Studies
-
-excluded_topics:
-  - First/Co-First Author
-  - Conference
-  - Journal
+topics:
+  - id: tractography
+    name: Tractography methods
+    name_zh: 纤维追踪方法
+    icon: fibers
+  - id: atlases
+    name: White matter atlases
+    name_zh: 脑白质图谱
+    icon: layers
+  - id: modeling
+    name: MRI modeling
+    name_zh: 磁共振成像建模
+    icon: scan
+  - id: studies
+    name: Clinical & population studies
+    name_zh: 临床与人群研究
+    icon: users

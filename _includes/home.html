@@ -1,0 +1,43 @@
+{% assign ui = site.data.ui[page.lang] %}
+<section id="about-me" aria-labelledby="name">
+  <div class="profile">
+    <div class="bio">
+      {% if page.lang == 'zh' %}
+      <h1 id="name">{{ site.chinese_name }} <span lang="en">{{ site.title }}</span></h1>
+      <div class="affiliation">
+        <p>信息与通信工程专业博士研究生</p>
+        <p><a href="https://www.uestc.edu.cn/">电子科技大学</a><span>师从<a href="https://scholar.google.com/citations?user=kTd978wAAAAJ">张帆教授</a></span></p>
+      </div>
+      <p class="research-summary">主要从事计算神经影像学与医学图像分析研究，侧重于弥散磁共振成像中的白质纤维追踪、跨人群脑白质图谱构建及脑结构连接分析。</p>
+      {% else %}
+      <h1 id="name">{{ site.title }} <span lang="zh-Hans">{{ site.chinese_name }}</span></h1>
+      <div class="affiliation">
+        <p>{{ site.position }} in Information and Communication Engineering</p>
+        <a href="{{ site.affiliation_link }}">{{ site.affiliation }}</a>
+        <p>Advised by <a href="https://scholar.google.com/citations?user=kTd978wAAAAJ">Prof. Fan Zhang</a></p>
+      </div>
+      <p class="research-summary">My research focuses on diffusion&nbsp;MRI tractography and structural brain connectivity. Current projects include deep learning methods for fiber tracking and the construction of white matter atlases for cross-population studies.</p>
+      {% endif %}
+      <div class="email">
+        <a href="mailto:{{ site.email }}">{% include icon.html name="mail" %}{{ site.email }}</a>
+        <button id="copy-email" type="button" data-email="{{ site.email }}" aria-label="{{ ui.copy }}" title="{{ ui.copy }}">{% include icon.html name="copy" %}</button>
+        <span role="status"></span>
+      </div>
+      <div class="social">
+        {% for item in site.social %}
+          <a href="{{ item.url | relative_url }}" target="_blank" rel="noopener noreferrer">
+            {% include icon.html name=item.icon %}
+            <span>{% if item.icon == 'scholar' and page.lang == 'en' %}<span class="long-label">Google </span>Scholar{% elsif item.icon == 'scholar' %}{{ ui.scholar }}{% elsif item.platform == 'CV' %}{{ ui.cv }}{% else %}{{ item.platform }}{% endif %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+    <img class="brain" src="{{ '/assets/img/tractography.webp' | relative_url }}" width="1536" height="1024" fetchpriority="high" alt="{{ ui.brain }}">
+  </div>
+  {% include research_interests.md %}
+</section>
+
+{% include section.html id="news" heading=ui.news %}
+{% include section.html id="publications" heading=ui.selected %}
+{% include section.html id="experience" heading=ui.education %}
+{% include section.html id="awards" heading=ui.awards %}

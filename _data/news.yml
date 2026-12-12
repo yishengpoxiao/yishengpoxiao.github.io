@@ -1,11 +1,17 @@
 - date: May 2026
-  content: 📚 Our first Chinese-language textbook on 3D Slicer has been published.
+  date_zh: 2026 年 5 月
+  content: "Our first Chinese-language textbook on <strong>3D Slicer</strong> is now available."
+  content_zh: "团队编写的首部 <strong>3D Slicer</strong> 中文教材正式出版。"
   url: https://mp.weixin.qq.com/s/T81d-EDqzCYf67ZMBnxruQ
 
-- date: Feb. 2026
-  content: 📃 Our Neonates and Adults Atlas paper has been published in Fundamental Research.
-  url: https://www.sciencedirect.com/science/article/pii/S2667325826000312
+- date: Feb 2026
+  date_zh: 2026 年 2 月
+  content: "<em>Fundamental Research</em> published our <strong>white matter atlas for neonates and adults</strong>."
+  content_zh: "<strong>新生儿与成人脑白质图谱</strong>研究发表于 <em>Fundamental Research</em>。"
+  paper: zhang2026cross
 
-- date: Jan. 2026
-  content: 📃 DDTracking has been published in Medical Image Analysis.
-  url: https://www.sciencedirect.com/science/article/pii/S1361841526000368
+- date: Jan 2026
+  date_zh: 2026 年 1 月
+  content: "Our paper on <strong>DDTracking</strong> appeared in <em>Medical Image Analysis</em>."
+  content_zh: "<em>Medical Image Analysis</em> 刊发了我们关于脑白质纤维追踪方法 <strong>DDTracking</strong> 的论文。"
+  paper: li2026ddtracking

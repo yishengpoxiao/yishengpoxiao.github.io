@@ -1,148 +1,93 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const publicationSections = document.querySelectorAll(".publications");
-    const url = new URL(window.location.href);
-    const requestedFilter = (url.searchParams.get("filter") || "").trim();
+(() => {
+  const filters = document.querySelector('.filters');
+  const topics = [...filters.querySelectorAll('[data-topic]')];
+  const clear = filters.querySelector('[type=reset]');
+  const status = document.getElementById('count');
+  const groups = [...document.querySelectorAll('.year-group')];
+  const papers = [...document.querySelectorAll('.paper')];
+  const fields = ['year', 'type', 'role'];
+  const search = filters.elements.q;
+  const normalize = value => value.toLowerCase().trim().replace(/\s+/g, ' ');
+  const entries = papers.map(paper => ({
+    paper,
+    text: normalize(paper.dataset.keywords + ' ' + [...paper.querySelectorAll('h3, .venue, .authors')].map(el => el.textContent).join(' ')),
+    tags: paper.dataset.tags.split(',').map(normalize)
+  }));
+  let topic = '';
+  let legacy = '';
 
-    publicationSections.forEach(section => {
-        const filters = Array.from(section.querySelectorAll(".filters .btn"));
-        const publications = Array.from(section.querySelectorAll(".bibliography li"));
-        const paginationContainer = section.querySelector(".publication-pagination");
-        const enablePagination = section.dataset.enablePagination === "true";
-        const itemsPerPage = parseInt(section.dataset.itemsPerPage || "5", 10);
+  function readURL() {
+    const params = new URLSearchParams(location.search);
+    search.value = params.get('q') || '';
+    for (const field of fields) {
+      const select = filters.elements[field];
+      select.value = params.get(field) || '';
+      if (!select.value) select.selectedIndex = 0;
+    }
+    topic = topics.find(button => button.dataset.topic === params.get('topic'))?.dataset.topic || '';
+    // Keep bookmarks from the original single-filter publication page working.
+    const previous = normalize(params.get('filter') || '');
+    legacy = '';
+    if (previous === 'first/co-first author') filters.elements.role.value = 'lead';
+    else if (['journal', 'conference'].includes(previous)) filters.elements.type.value = previous;
+    else if (!topic && previous && entries.some(entry => entry.tags.includes(previous))) {
+      legacy = previous;
+    }
+    render();
+  }
 
-        let activeFilter = "*";
-        let currentPage = 1;
+  function render() {
+    document.getElementById('language-toggle').search = location.search;
+    const words = normalize(search.value).split(' ');
+    let count = 0;
+    for (const {paper, text, tags} of entries) {
+      paper.hidden = (topic && paper.dataset.topic !== topic)
+        || (legacy && !tags.includes(legacy))
+        || fields.some(field => filters.elements[field].value && filters.elements[field].value !== paper.dataset[field])
+        || !words.every(word => text.includes(word));
+      if (!paper.hidden) count++;
+    }
+    for (const group of groups) group.hidden = !group.querySelector('.paper:not([hidden])');
+    for (const button of topics) {
+      button.setAttribute('aria-pressed', String(!legacy && topic === button.dataset.topic));
+    }
+    const active = topic || legacy || fields.some(field => filters.elements[field].value) || search.value;
+    clear.hidden = !active;
+    const label = count ? (active ? messages.matches : messages.total) : messages.empty;
+    status.textContent = label.replace('{count}', count).replace('{total}', papers.length)
+      + (legacy ? ' · ' + legacy : '');
+  }
 
-        function findMatchingFilter(value) {
-            if (!value) {
-                return null;
-            }
+  function update() {
+    const url = new URL(location.href);
+    url.searchParams.delete('filter');
+    if (legacy) url.searchParams.set('filter', legacy);
+    for (const key of [...fields, 'q', 'topic']) {
+      const value = key === 'topic' ? topic : filters.elements[key].value.trim();
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(null, '', url);
+    render();
+  }
 
-            return filters.find(filter => {
-                const filterValue = (filter.getAttribute("data-filter") || "").trim();
-                return filterValue.toLowerCase() === value.toLowerCase();
-            }) || null;
-        }
-
-        function setActiveFilter(nextFilter) {
-            activeFilter = nextFilter;
-            filters.forEach(button => {
-                button.classList.toggle("active", (button.getAttribute("data-filter") || "*") === nextFilter);
-            });
-        }
-
-        function getFilteredPublications() {
-            return publications.filter(publication => {
-                if (activeFilter === "*") {
-                    return true;
-                }
-
-                const publicationTags = (publication.dataset.tags || "")
-                    .split(",")
-                    .map(tag => tag.trim())
-                    .filter(Boolean);
-
-                return publicationTags.includes(activeFilter);
-            });
-        }
-
-        function renderPagination(totalItems) {
-            if (!paginationContainer || !enablePagination) {
-                return;
-            }
-
-            const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
-            currentPage = Math.min(currentPage, totalPages);
-            paginationContainer.innerHTML = "";
-
-            if (totalPages <= 1) {
-                return;
-            }
-
-            const prevButton = document.createElement("button");
-            prevButton.className = "btn";
-            prevButton.type = "button";
-            prevButton.textContent = "Previous";
-            prevButton.disabled = currentPage === 1;
-            prevButton.addEventListener("click", function () {
-                if (currentPage > 1) {
-                    currentPage -= 1;
-                    render();
-                }
-            });
-            paginationContainer.appendChild(prevButton);
-
-            for (let page = 1; page <= totalPages; page++) {
-                const pageButton = document.createElement("button");
-                pageButton.className = "btn";
-                if (page === currentPage) {
-                    pageButton.classList.add("active");
-                }
-                pageButton.type = "button";
-                pageButton.textContent = String(page);
-                pageButton.addEventListener("click", function () {
-                    currentPage = page;
-                    render();
-                });
-                paginationContainer.appendChild(pageButton);
-            }
-
-            const nextButton = document.createElement("button");
-            nextButton.className = "btn";
-            nextButton.type = "button";
-            nextButton.textContent = "Next";
-            nextButton.disabled = currentPage === totalPages;
-            nextButton.addEventListener("click", function () {
-                if (currentPage < totalPages) {
-                    currentPage += 1;
-                    render();
-                }
-            });
-            paginationContainer.appendChild(nextButton);
-        }
-
-        function render() {
-            const filteredPublications = getFilteredPublications();
-            const startIndex = enablePagination ? (currentPage - 1) * itemsPerPage : 0;
-            const endIndex = enablePagination ? startIndex + itemsPerPage : filteredPublications.length;
-
-            publications.forEach(publication => {
-                publication.style.display = "none";
-            });
-
-            filteredPublications.slice(startIndex, endIndex).forEach(publication => {
-                publication.style.display = "";
-            });
-
-            renderPagination(filteredPublications.length);
-        }
-
-        filters.forEach(filter => {
-            filter.addEventListener("click", function () {
-                const nextFilter = this.getAttribute("data-filter") || "*";
-                setActiveFilter(nextFilter);
-                currentPage = 1;
-
-                if (nextFilter === "*") {
-                    url.searchParams.delete("filter");
-                } else {
-                    url.searchParams.set("filter", nextFilter);
-                }
-
-                if (section.id) {
-                    url.hash = section.id;
-                }
-
-                window.history.replaceState({}, "", url.toString());
-                render();
-            });
-        });
-
-        const initialFilterButton = findMatchingFilter(requestedFilter);
-        if (initialFilterButton) {
-            setActiveFilter(initialFilterButton.getAttribute("data-filter") || "*");
-        }
-
-        render();
+  for (const button of topics) {
+    button.addEventListener('click', () => {
+      topic = button.dataset.topic;
+      legacy = '';
+      update();
     });
-});
+  }
+  filters.addEventListener('input', update);
+  filters.addEventListener('submit', event => event.preventDefault());
+  filters.addEventListener('reset', () => {
+    topic = legacy = '';
+    requestAnimationFrame(() => {
+      update();
+      topics[0].focus({ preventScroll: true });
+    });
+  });
+  window.addEventListener('popstate', readURL);
+  readURL();
+  filters.hidden = false;
+})();

@@ -1,0 +1,9 @@
+{% assign ui = site.data.ui[page.lang] %}
+<section id="all-publications">
+  <div class="section-title">
+    <h1>{{ ui.publications }}</h1>
+    {% assign scholar = site.social | where: "platform", "Google Scholar" | first %}
+    <a class="more" href="{{ scholar.url }}" target="_blank" rel="noopener noreferrer">{{ ui.scholar }} {% include icon.html name="external" %}</a>
+  </div>
+  {% include publications.md %}
+</section>

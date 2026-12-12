@@ -1,8 +1,9 @@
 ---
 layout: homepage
-show_intro: false
+lang: en
+title: All Publications
+archive: true
+description: Journal articles and full conference papers by Yijie Li on diffusion MRI, tractography, white matter atlases, and brain imaging.
 ---
 
-<div class="card">
-{% include publications.md title="All Publications" section_id="all-publications" data_file="all_publications" show_filters=true enable_pagination=true items_per_page=5 %}
-</div>
+{% include archive.html %}

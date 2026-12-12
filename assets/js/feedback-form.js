@@ -10,9 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var closeButton = feedbackModal.querySelector('[data-feedback-close]');
     var status = document.getElementById('feedback-status');
     var submitButton = feedbackForm.querySelector('.feedback-form__submit');
-    var firstField = document.getElementById('feedback-name') || document.getElementById('feedback-message');
-    var lastFocusedElement = null;
-    var defaultSubmitLabel = submitButton ? submitButton.textContent : 'Send Feedback';
+    var defaultSubmitLabel = submitButton.textContent;
 
     function setStatus(message, state) {
         if (!status) {
@@ -27,56 +25,19 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    function openModal() {
-        lastFocusedElement = document.activeElement;
-        feedbackModal.classList.add('is-open');
-        feedbackModal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('feedback-modal-open');
-
-        window.setTimeout(function() {
-            if (firstField) {
-                firstField.focus();
-            }
-        }, 20);
-    }
-
     function closeModal() {
-        feedbackModal.classList.remove('is-open');
-        feedbackModal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('feedback-modal-open');
-        setStatus('', '');
-
-        if (submitButton) {
-            submitButton.textContent = defaultSubmitLabel;
-            submitButton.disabled = false;
-        }
-
-        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-            lastFocusedElement.focus();
-        }
+        feedbackModal.close();
     }
 
-    feedbackButton.addEventListener('click', function() {
-        openModal();
+    feedbackButton.addEventListener('click', () => feedbackModal.showModal());
+    closeButton.addEventListener('click', closeModal);
+    feedbackModal.addEventListener('click', event => {
+        if (event.target !== feedbackModal) return;
+        const bounds = feedbackModal.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) closeModal();
     });
-
-    if (closeButton) {
-        closeButton.addEventListener('click', function() {
-            closeModal();
-        });
-    }
-
-    feedbackModal.addEventListener('click', function(event) {
-        if (event.target === feedbackModal) {
-            closeModal();
-        }
-    });
-
-    document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape' && feedbackModal.classList.contains('is-open')) {
-            closeModal();
-        }
-    });
+    feedbackModal.addEventListener('close', () => setStatus(''));
 
     feedbackForm.addEventListener('submit', async function(event) {
         event.preventDefault();
@@ -91,8 +52,8 @@ document.addEventListener('DOMContentLoaded', function() {
         formData.set('_url', window.location.href);
 
         submitButton.disabled = true;
-        submitButton.textContent = 'Sending...';
-        setStatus('Sending your feedback...', 'is-pending');
+        submitButton.textContent = messages.sending;
+        setStatus(messages.sending, 'is-pending');
 
         try {
             var response = await fetch(endpoint, {
@@ -112,20 +73,22 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             if (!response.ok || result.success === false) {
-                throw new Error(result.message || 'Request failed');
+                throw new Error(result.message || messages.error);
             }
 
             feedbackForm.reset();
-            setStatus('Thanks! Your feedback has been sent.', 'is-success');
-            submitButton.textContent = 'Sent';
+            setStatus(messages.success, 'is-success');
+            submitButton.textContent = messages.sent;
 
             window.setTimeout(function() {
                 closeModal();
+                submitButton.textContent = defaultSubmitLabel;
+                submitButton.disabled = false;
             }, 1200);
         } catch (error) {
             submitButton.disabled = false;
             submitButton.textContent = defaultSubmitLabel;
-            setStatus('Sending failed. Please try again later.', 'is-error');
+            setStatus(messages.error, 'is-error');
         }
     });
 });

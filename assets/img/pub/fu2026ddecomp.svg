@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 504" width="940" height="504" role="img" aria-labelledby="title desc">
+  <title id="title">DDecomp method schematic</title>
+  <desc id="desc">A simplified diagram based on Fu et al., MICCAI 2026. A masked autoencoder learns a mean and log variance. Repeated mask and dropout samples separate aleatoric and epistemic uncertainty.</desc>
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#576881"/></marker>
+    <pattern id="patches" width="27" height="27" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#77a9e3" rx="3"/></pattern>
+    <g id="sample"><rect width="110" height="80" fill="white" stroke="#497ead" stroke-width="2" rx="5"/><path d="M9 68V12h92v56Z" fill="#d6e9fc"/><path d="M9 35h35v33H9zm57-23h35v28H66z" fill="#73a3df"/></g>
+    <style>text{font-family:Arial,sans-serif;font-size:24px;fill:#223653;text-anchor:middle} .head{font-weight:bold;font-size:23px;letter-spacing:1.5px} .bold{font-weight:bold} .note{font-size:21px;fill:#536987}</style>
+  </defs>
+  <rect width="940" height="504" fill="white"/>
+  <rect x="8" y="9" width="924" height="236" rx="18" fill="#f0f6ff"/>
+  <rect x="8" y="258" width="924" height="238" rx="18" fill="#eef9f8"/>
+  <text x="470" y="49" class="head">TRAINING ON HEALTHY DIFFUSION MRI</text>
+  <rect x="54" y="81" width="108" height="108" fill="url(#patches)"/>
+  <path fill="#e1e9f4" d="M81 81h24v24H81zm54 27h24v24h-24zm-81 27h24v24H54zm54 27h24v24h-24z"/>
+  <text x="108" y="219" class="note">Masked input</text>
+  <path d="M255 79 385 105V163L255 189Z" fill="#c6dcff" stroke="#6492cc" stroke-width="2"/>
+  <path d="M575 79 445 105V163L575 189Z" fill="#dbd6fb" stroke="#9486d9" stroke-width="2"/>
+  <text x="320" y="142">Encoder</text><text x="510" y="142">Decoder</text>
+  <text x="415" y="219" class="note">Masked autoencoder</text>
+  <rect x="667" y="74" width="233" height="54" rx="9" fill="#d1e5ff" stroke="#85aee1"/>
+  <rect x="667" y="146" width="233" height="54" rx="9" fill="#e4defb" stroke="#ad9dda"/>
+  <text x="783" y="110">Mean</text><text x="783" y="182">Log variance</text>
+  <text x="470" y="298" class="head">INFERENCE</text>
+  <use href="#sample" x="76" y="330"/><use href="#sample" x="60" y="345"/><use href="#sample" x="44" y="360"/>
+  <text x="116" y="473" class="note">Joint samples</text>
+  <rect x="253" y="331" width="315" height="111" rx="11" fill="#cff0eb" stroke="#61afa7" stroke-width="2"/>
+  <text x="410" y="381" class="bold">Variance</text><text x="410" y="411" class="bold">decomposition</text>
+  <text x="410" y="473" class="note">Random masks + MC dropout</text>
+  <rect x="645" y="314" width="267" height="58" rx="9" fill="#e5eaf1" stroke="#a7b6cd"/>
+  <rect x="645" y="386" width="267" height="91" rx="9" fill="#ffead2" stroke="#ecad65" stroke-width="2"/>
+  <text x="778" y="351">Aleatoric uncertainty</text>
+  <text x="778" y="421">Epistemic uncertainty</text><text x="778" y="453" class="bold">Anomaly map</text>
+  <g fill="none" stroke="#576881" stroke-width="3" marker-end="url(#end)">
+    <path d="M174 134H241"/><path d="M389 134H434"/>
+    <path d="M580 134H617V101H657"/><path d="M617 134V173H657"/>
+    <path d="M192 385H242"/><path d="M573 386H607V343H635"/><path d="M607 386V432H635"/>
+  </g>
+</svg>

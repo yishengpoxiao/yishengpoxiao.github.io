@@ -1,0 +1,23 @@
+<section id="{{ include.id }}" class="compact-section">
+  <div class="section-title">
+    <h2 id="{{ include.id }}-heading">{{ include.heading }}</h2>
+    <div class="section-actions">
+      <button type="button" class="expand-list" aria-expanded="false" aria-controls="{{ include.id }}-list" hidden>
+        <span>{{ ui.expand }}</span><span>{{ ui.collapse }}</span>
+      </button>
+      {% if include.id == 'publications' %}
+        <a class="more" href="{{ ui.archive | relative_url }}">{{ ui.publications }} {% include icon.html name="arrow" %}</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="list-frame">
+    <div class="list-viewport" id="{{ include.id }}-list" role="region" aria-labelledby="{{ include.id }}-heading">
+      <div class="list-content">
+        {% assign partial = include.id | append: '.md' %}
+        {% include {{ partial }} selected=true %}
+      </div>
+    </div>
+    <input type="range" class="list-slider" min="0" max="100" value="0" hidden
+           aria-orientation="vertical" aria-label="{{ ui.scroll }}{{ include.heading }}" aria-controls="{{ include.id }}-list">
+  </div>
+</section>

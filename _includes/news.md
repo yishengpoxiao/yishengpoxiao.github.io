@@ -1,15 +1,14 @@
-<div class="news-ticker-container">
-    <ul class="news-ticker">
-        {% for item in site.data.news %}
-        <li class="news-item hover-panel">
-            <div class="news-item-main">
-                <span class="news-item-date">{{ item.date }}</span>
-                <span class="news-item-text">{{ item.content }}</span>
-            </div>
-            {% if item.url %}
-            <a class="news-item-link" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Read more</a>
-            {% endif %}
-        </li>
-        {% endfor %}
-    </ul>
-</div>
+<ul class="news-list">
+  {% for item in site.data.news %}
+    {% assign href = item.url %}
+    {% if item.paper %}
+      {% assign paper = site.data.all_publications.main | where: 'id', item.paper | first %}
+      {% unless paper.role == 'first' or paper.role == 'co-first' %}{% continue %}{% endunless %}
+      {% assign href = paper.url %}
+    {% endif %}
+    <li>
+      <span class="date">{% if page.lang == 'zh' %}{{ item.date_zh | default: item.date }}{% else %}{{ item.date }}{% endif %}</span>
+      <a href="{{ href }}" target="_blank" rel="noopener noreferrer">{% if page.lang == 'zh' %}{{ item.content_zh | default: item.content }}{% else %}{{ item.content }}{% endif %} {% include icon.html name="external" %}</a>
+    </li>
+  {% endfor %}
+</ul>
