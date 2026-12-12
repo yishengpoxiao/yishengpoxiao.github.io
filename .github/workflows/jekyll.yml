@@ -11,8 +11,8 @@ on:
   push:
     branches: ["main"]
   schedule:
-    # 10:17 in Shanghai, after the local Codex snapshot.
-    - cron: "17 2 * * *"
+    # Daily at 12:00 in Shanghai (04:00 UTC).
+    - cron: "0 4 * * *"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
