@@ -10,13 +10,15 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const sum = values => values.reduce((a, b) => a + b, 0);
 
 // Use the same calendar an anonymous visitor sees. Never request repository access.
-function github() {
-  const html = execFileSync('curl', [
+function readCalendar(query) {
+  return execFileSync('curl', [
     '--disable', '--fail', '--silent', '--show-error', '--max-time', '20', '--retry', '2',
     '--header', 'Accept-Language: en-US', '--header', 'Cache-Control: no-cache',
-    'https://github.com/users/yishengpoxiao/contributions?tab=overview'
+    'https://github.com/users/yishengpoxiao/contributions?' + query
   ], { encoding: 'utf8' });
-  const expected = html.match(/([\d,]+)\s+contributions?\s+in the last year/i)?.[1];
+}
+
+function calendarDays(html) {
   const tips = new Map();
   for (const [, id, amount] of html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>\s*(No|[\d,]+) contributions? on/gi)) {
     tips.set(id, amount === 'No' ? 0 : Number(amount.replaceAll(',', '')));
@@ -29,11 +31,32 @@ function github() {
     if (!date || level === undefined || !Number.isInteger(count)) throw Error('Incomplete GitHub calendar');
     days.push({ date, level, count });
   }
-  days.sort((a,b) => a.date.localeCompare(b.date));
+  return days.sort((a,b) => a.date.localeCompare(b.date));
+}
+
+function github() {
+  const html = readCalendar('tab=overview');
+  const expected = html.match(/([\d,]+)\s+contributions?\s+in the last year/i)?.[1];
+  const days = calendarDays(html);
+  if (days.length < 365) throw Error('Incomplete GitHub contribution grid');
+  const first = days[0].date;
+  const start = html.match(/data-from="(\d{4}-\d\d-\d\d)/)?.[1] ?? first;
+  const end = html.match(/data-to="(\d{4}-\d\d-\d\d)/)?.[1] ?? days.at(-1).date;
+  // At a week boundary the profile total can cover 54 columns while the grid
+  // renders only 53. Recover the omitted dates from the public year view.
+  const missing = (Date.parse(first) - Date.parse(start)) / 86400000;
+  if (missing > 0 && missing <= 7) {
+    const prefix = [];
+    for (let year = Number(start.slice(0, 4)); year <= Number(first.slice(0, 4)); year++) {
+      const yearDays = calendarDays(readCalendar(`from=${year}-01-01&to=${year}-12-31`));
+      prefix.push(...yearDays.filter(d => d.date >= start && d.date < first && d.date.startsWith(year + '-')));
+    }
+    days.unshift(...prefix);
+  }
   const counts = days.map(d => d.count);
   const total = sum(counts);
-  if (days.length < 365 || days.length > 371 || total !== Number(expected?.replaceAll(',', '')) ||
-      days.some((d, i) => Date.parse(d.date) !== Date.parse(days[0].date) + i * 86400000)) {
+  if (days.length > 54 * 7 || days.at(-1).date !== end || total !== Number(expected?.replaceAll(',', '')) ||
+      days.some((d, i) => Date.parse(d.date) !== Date.parse(start) + i * 86400000)) {
     throw Error('GitHub calendar dates or totals do not match the public profile');
   }
   return { start: days[0].date, end: days.at(-1).date, total, counts, levels: days.map(d => d.level).join('') };
