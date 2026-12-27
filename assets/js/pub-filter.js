@@ -40,11 +40,16 @@
     document.getElementById('language-toggle').search = location.search;
     const words = normalize(search.value).split(' ');
     let count = 0;
+    let changed = false;
     for (const {paper, text, tags} of entries) {
-      paper.hidden = (topic && paper.dataset.topic !== topic)
+      const hide = (topic && paper.dataset.topic !== topic)
         || (legacy && !tags.includes(legacy))
         || fields.some(field => filters.elements[field].value && filters.elements[field].value !== paper.dataset[field])
         || !words.every(word => text.includes(word));
+      if (hide !== paper.hidden) {
+        changed = true;
+        paper.hidden = hide;
+      }
       if (!paper.hidden) count++;
     }
     for (const group of groups) group.hidden = !group.querySelector('.paper:not([hidden])');
@@ -56,6 +61,7 @@
     const label = count ? (active ? messages.matches : messages.total) : messages.empty;
     status.textContent = label.replace('{count}', count).replace('{total}', papers.length)
       + (legacy ? ' · ' + legacy : '');
+    if (changed && !filters.hidden) filters.dispatchEvent(new Event('resultschange'));
   }
 
   function update() {

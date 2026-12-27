@@ -63,7 +63,18 @@
         <a href="{{ home }}#experience">{{ ui.education }}</a>
         <a href="{{ home }}#awards">{{ ui.awards }}</a>
         {% if site.data.activity_github or site.data.activity_codex %}<a href="{{ home }}#activity">{{ ui.activity }}</a>{% endif %}
-        <a class="archive-link" href="{{ ui.archive | relative_url }}"{% if page.archive %} aria-current="page"{% endif %}>{{ ui.publications }} {% include icon.html name="arrow" %}</a>
+        <div class="archive-tools">
+          <div class="archive-pill">
+            <a class="archive-link" href="{{ ui.archive | relative_url }}"{% if page.archive %} aria-current="page"{% endif %}>{{ ui.publications }}</a>
+            <button id="topic-toggle" type="button" aria-label="{{ ui.interests }}" aria-controls="topic-menu" aria-expanded="false" hidden>
+              {% include icon.html name="chevron" %}
+            </button>
+          </div>
+          <div id="topic-menu" hidden>
+            <strong>{{ ui.topic }}</strong>
+            {% include topic-links.html %}
+          </div>
+        </div>
       </nav>
       <a id="language-toggle" class="icon-button" lang="{{ other.lang }}" hreflang="{{ other.lang }}" href="{{ other[route] | relative_url }}"
          data-language="{{ ui.other }}" aria-label="{{ other.language }}" title="{{ other.language }}">{{ other.button }}</a>
@@ -71,13 +82,14 @@
       <button id="mobile-menu-btn" aria-label="{{ ui.menu }}" class="icon-button" aria-expanded="false" aria-controls="site-nav">{% include icon.html name="menu" %}</button>
     </div>
   </header>
-  <main id="main" class="wrap">{{ content }}</main>
+  <main id="main" class="wrap" tabindex="-1">{{ content }}</main>
   <footer class="wrap">
     <span>© {{ site.time | date: '%Y' }} {{ owner }}</span>
     {% if site.enable_footnote %}<span>{% if page.lang == 'zh' %}基于 Jekyll 与{% else %}Built with Jekyll &amp;{% endif %} <a href="https://github.com/KuangzhiGe/minimal-photon" rel="noopener">Minimal Photon</a>{% if page.lang == 'zh' %} 构建{% endif %}</span>{% endif %}
     <button id="feedback-button">{{ ui.feedback }}</button>
-    <a href="#main" class="to-top">{{ ui.back }} ↑</a>
+    <a href="#main" class="to-top" aria-label="{{ ui.back }}" title="{{ ui.back }}"><span>{{ ui.back }}</span> {% include icon.html name="arrow" %}</a>
   </footer>
+  <div class="pointer-light" aria-hidden="true"></div>
   <dialog id="figure-viewer" aria-labelledby="figure-title">
     <div class="viewer-toolbar">
       <a class="source-link" rel="noopener" target="_blank"></a>
@@ -103,5 +115,6 @@
   <script src="{{ '/assets/js/feedback-form.js' | relative_url }}"></script>
   {% if page.archive %}<script src="{{ '/assets/js/pub-filter.js' | relative_url }}"></script>{% endif %}
   {% unless page.archive %}<script src="{{ '/assets/js/activity.js' | relative_url }}"></script>{% endunless %}
+  <script src="{{ '/assets/js/motion.js' | relative_url }}"></script>
 </body>
 </html>

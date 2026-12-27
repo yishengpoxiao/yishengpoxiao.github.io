@@ -115,7 +115,6 @@ header .wrap { width: min(1170px,94%); }
 #site-nav { gap: clamp(3px, .65vw, 11px); font-size: 14px; font-weight: 500; }
 #site-nav a { gap: 6px; min-height: 38px; padding: 0 clamp(10px, 1vw, 16px); border-radius: 24px; }
 #site-nav [aria-current=location], #site-nav a:hover { background: var(--surface); color: var(--accent); box-shadow: var(--glass-shadow); }
-#site-nav .archive-link { color: #fff; background: linear-gradient(155deg,#1477dc,#0358bb); box-shadow: inset 0 1px 2px #ffffff80,0 3px 9px #0d6bcb29; padding-inline: 17px; }
 .more { font-weight: 550; color: var(--accent); }
 #theme-toggle, #language-toggle { background: var(--surface); box-shadow: var(--glass-shadow); }
 #language-toggle { font-size: 13px; font-weight: 600; flex-shrink: 0; }
@@ -387,23 +386,23 @@ dialog :is(input,textarea) { width: 100%; margin-top: 4px; }
   .brain { animation: focus-in .8s .04s cubic-bezier(.2,.8,.2,1) backwards; }
   #figure-viewer::backdrop { animation: fade .24s both; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  .figure, .expand, .icon-button, .social a, #site-nav a, #research-interests a, .topic-options button, .more .icon, .archive-link .icon, #research-interests .icon, .resources a {
-    transition: transform .32s cubic-bezier(.18,.85,.28,1.35), box-shadow .23s, background-color .23s, color .2s, opacity .2s;
+  .figure, .expand, .icon-button, .social a, #site-nav a, #research-interests a, .topic-options button, .more .icon, #research-interests .icon, .resources a {
+    transition: translate .28s cubic-bezier(.2,.8,.25,1), transform .32s cubic-bezier(.18,.85,.28,1.35), box-shadow .23s, background-color .23s, color .2s, opacity .2s;
   }
   @media (hover: hover) and (pointer: fine) {
     .glass:hover::before { opacity: 1; }
-    #site-nav a:hover, .topic-options button:hover, .social a:hover, .resources a:hover, .icon-button:hover {
+    #site-nav > a:hover, .topic-options button:hover, .social a:hover, .resources a:hover, .icon-button:hover {
       transform: translateY(-2px) scale(1.045);
     }
     #research-interests a:hover { transform: translateY(-2px) scale(1.025); }
     .social a:hover, .topic-options button:hover { box-shadow: var(--glass-shadow); }
-    .more:hover .icon, .archive-link:hover .icon { transform: translateX(3px); }
+    .more:hover .icon { transform: translateX(3px); }
     #research-interests a:hover .icon:last-child { transform: translate(2px,-2px); }
-    .figure:hover { transform: translateY(-3px) scale(1.07); }
+    .figure:hover { transform: perspective(760px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px) scale(1.055); }
     .brain { transition: transform .6s cubic-bezier(.18,.8,.25,1); }
-    .brain:hover { transform: scale(1.035); }
+    .brain:hover { transform: perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.035); }
   }
-  .social a:active, .topic-options button:active, #site-nav a:active, .icon-button:active { transform: scale(.97); }
+  .social a:active, .topic-options button:active, #site-nav > a:active, .icon-button:active { transform: scale(.97); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass, .social a { background: var(--page); backdrop-filter: none; }

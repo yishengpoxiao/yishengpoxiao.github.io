@@ -124,7 +124,9 @@
       const amount = value == null ? data.dataset.empty : number.format(value) + ' tokens';
       const button = addButton(bars, monthLabel.format(date) + ' · ' + amount);
       if (value == null) button.dataset.empty = '';
-      button.append(document.createElement('i'));
+      const bar = document.createElement('i');
+      bar.style.setProperty('--delay', i * 24 + 'ms');
+      button.append(bar);
       if (i % 3 === 0 || i === 11) button.append(shortMonth.format(date));
     });
     const scale = card.querySelector('.activity-scale');
