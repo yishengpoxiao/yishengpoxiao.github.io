@@ -92,6 +92,7 @@
   }
 
   const menu = document.getElementById('mobile-menu-btn');
+  const nav = document.getElementById('site-nav');
   const header = document.querySelector('header');
   const topics = document.getElementById('topic-menu');
   const disclosure = document.getElementById('topic-toggle');
@@ -100,7 +101,7 @@
   function setTopics(open) {
     topics.hidden = !open;
     disclosure.setAttribute('aria-expanded', String(open));
-    if (open && compact.matches) topics.scrollIntoView({ block: 'nearest' });
+    if (open && compact.matches) nav.scrollTop = nav.scrollHeight;
   }
   disclosure.addEventListener('click', () => setTopics(topics.hidden));
   disclosure.addEventListener('keydown', event => {
@@ -142,7 +143,6 @@
     if (!header.contains(event.relatedTarget)) setMenu(false);
   });
 
-  const nav = document.getElementById('site-nav');
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = links.map(link => document.querySelector(link.hash));
   const back = document.querySelector('.to-top');
@@ -222,7 +222,11 @@
       let height = max;
       for (let i = 0; i < Math.min(limit, rows.length); i++) {
         const bottom = Math.ceil(rows[i].getBoundingClientRect().bottom - top);
-        if (bottom > max) break;
+        if (bottom > max) {
+          // Stacked thumbnails can leave the title below the list's scroll boundary.
+          if (i === 0 && publications && compact.matches) height = bottom;
+          break;
+        }
         if (i === limit - 1 || bottom > max * .62) height = bottom;
       }
       const overflow = content.offsetHeight > height + 1;

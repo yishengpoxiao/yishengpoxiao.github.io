@@ -53,10 +53,12 @@ en:
   equal: Equal contribution
   corresponding: Corresponding author
   filters: Filter publications
+  more_filters: Year, publication type and authorship
   topic: Research topic
   topics: All topics
   search: Search publications
   placeholder: Title, author or venue…
+  short_placeholder: Search…
   year: Publication year
   years: All years
   type: Publication type
@@ -137,10 +139,12 @@ zh:
   equal: 同等贡献
   corresponding: 通讯作者
   filters: 筛选论文
+  more_filters: 按年份、论文类型和作者身份筛选
   topic: 研究方向
   topics: 全部方向
   search: 搜索论文
   placeholder: 标题、作者、期刊或会议…
+  short_placeholder: 搜索…
   year: 发表年份
   years: 全部年份
   type: 论文类型

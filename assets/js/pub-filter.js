@@ -1,12 +1,24 @@
 (() => {
   const filters = document.querySelector('.filters');
   const topics = [...filters.querySelectorAll('[data-topic]')];
+  const picker = filters.elements.topic;
+  const more = document.getElementById('more-filters');
+  for (const button of topics) picker.add(new Option(button.textContent, button.dataset.topic));
+  more.addEventListener('click', () => {
+    more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true'));
+  });
   const clear = filters.querySelector('[type=reset]');
   const status = document.getElementById('count');
   const groups = [...document.querySelectorAll('.year-group')];
   const papers = [...document.querySelectorAll('.paper')];
   const fields = ['year', 'type', 'role'];
   const search = filters.elements.q;
+  if ('ResizeObserver' in window) {
+    const hint = search.placeholder;
+    new ResizeObserver(([entry]) => {
+      search.placeholder = entry.contentRect.width < 184 ? search.dataset.short : hint;
+    }).observe(search);
+  }
   const normalize = value => value.toLowerCase().trim().replace(/\s+/g, ' ');
   const entries = papers.map(paper => ({
     paper,
@@ -33,6 +45,7 @@
     else if (!topic && previous && entries.some(entry => entry.tags.includes(previous))) {
       legacy = previous;
     }
+    more.setAttribute('aria-expanded', String(fields.some(field => filters.elements[field].value)));
     render();
   }
 
@@ -56,7 +69,10 @@
     for (const button of topics) {
       button.setAttribute('aria-pressed', String(!legacy && topic === button.dataset.topic));
     }
-    const active = topic || legacy || fields.some(field => filters.elements[field].value) || search.value;
+    picker.value = topic;
+    const extras = fields.filter(field => filters.elements[field].value).length;
+    more.querySelector('span').textContent = extras || '';
+    const active = topic || legacy || extras || search.value;
     clear.hidden = !active;
     const label = count ? (active ? messages.matches : messages.total) : messages.empty;
     status.textContent = label.replace('{count}', count).replace('{total}', papers.length)
@@ -84,13 +100,19 @@
       update();
     });
   }
-  filters.addEventListener('input', update);
+  filters.addEventListener('input', event => {
+    if (event.target === picker) {
+      topic = picker.value;
+      legacy = '';
+    }
+    update();
+  });
   filters.addEventListener('submit', event => event.preventDefault());
   filters.addEventListener('reset', () => {
     topic = legacy = '';
     requestAnimationFrame(() => {
       update();
-      topics[0].focus({ preventScroll: true });
+      (picker.offsetWidth ? picker : topics[0]).focus({ preventScroll: true });
     });
   });
   window.addEventListener('popstate', readURL);

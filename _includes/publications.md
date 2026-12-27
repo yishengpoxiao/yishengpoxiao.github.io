@@ -13,18 +13,22 @@
       {% endfor %}
     </div>
     <div class="controls">
-      <label class="search">{% include icon.html name="search" %}<input name="q" type="search" aria-label="{{ ui.search }}" placeholder="{{ ui.placeholder }}" autocomplete="off"></label>
-      <select name="year" aria-label="{{ ui.year }}">
+      <select name="topic" aria-label="{{ ui.topic }}"></select>
+      <label class="search">{% include icon.html name="search" %}<input name="q" type="search" aria-label="{{ ui.search }}" placeholder="{{ ui.placeholder }}" data-short="{{ ui.short_placeholder }}" autocomplete="off"></label>
+      <button id="more-filters" type="button" aria-label="{{ ui.more_filters }}" aria-expanded="false" aria-controls="filter-year filter-type filter-role">
+        {% include icon.html name="sliders" %}<span aria-hidden="true"></span>
+      </button>
+      <select id="filter-year" name="year" aria-label="{{ ui.year }}">
         <option value="">{{ ui.years }}</option>
         {% assign years = papers | map: 'year' | uniq | sort | reverse %}
         {% for year in years %}<option>{{ year }}</option>{% endfor %}
       </select>
-      <select name="type" aria-label="{{ ui.type }}">
+      <select id="filter-type" name="type" aria-label="{{ ui.type }}">
         <option value="">{{ ui.types }}</option>
         <option value="journal">{{ ui.journal }}</option>
         <option value="conference">{{ ui.conference }}</option>
       </select>
-      <select name="role" aria-label="{{ ui.role }}">
+      <select id="filter-role" name="role" aria-label="{{ ui.role }}">
         <option value="">{{ ui.roles }}</option>
         <option value="lead">{{ ui.lead }}</option>
         <option value="co-author">{{ ui.coauthor }}</option>
